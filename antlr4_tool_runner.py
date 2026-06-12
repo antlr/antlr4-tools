@@ -132,8 +132,18 @@ def process_args():
 def run_cli(entrypoint):
     initialize_paths()
     args, version = process_args()
-    jar, java = install_jre_and_antlr(version)
 
+    if entrypoint == 'org.antlr.v4.gui.Interpreter' and ('--help' in args or '-h' in args):
+        print("java org.antlr.v4.gui.Interpreter [X.g4|XParser.g4 XLexer.g4] startRuleName")
+        print("[-tokens] [-tree] [-gui] [-encoding encodingname]")
+        print("[-trace] [-profile filename.csv] [source-code-file(s)]")
+        print()
+        print("Arguments:")
+        print(
+            "  source-code-file(s) : Plain text file(s) containing source code in the target language to be parsed. Omitting this makes the tool read from stdin.")
+        sys.exit(0)
+
+    jar, java = install_jre_and_antlr(version)
     cp = subprocess.run([java, '-cp', jar, entrypoint] + args)
     sys.exit(cp.returncode)
 
